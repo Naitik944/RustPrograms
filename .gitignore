@@ -1,0 +1,36 @@
+# Rust build artifacts
+/rust/target/
+
+# JetBrains IDEs (including RustRover)
+.idea/
+
+# macOS
+.DS_Store
+._*
+
+# Temporary, backup, and editor files
+*~
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+*.rej
+*.swp
+*.swo
+*.swn
+*.log
+logs/
+
+# Environment configuration and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519

@@ -1,0 +1,5 @@
+[package]
+name = "programming-languages"
+version = "0.1.0"
+edition = "2021"
+description = "Rust translations of programs originally written in C, Python, Java, and Go"
