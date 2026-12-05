@@ -1,1 +1,7 @@
-Addition program in rust translated by local llm
+Addition program in Rust
+
+Build and run:
+  cargo run
+
+Run tests:
+  cargo test

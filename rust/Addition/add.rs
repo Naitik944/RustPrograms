@@ -1,40 +1,66 @@
-// Function to read input and populate the array
-fn input(a: &mut [i32], n: usize) {
-    println!("Enter {} numbers:\n", n);
-    for i in 0..n {
-        let mut input = String::new();
-        io::stdin().read_line(&mut input).expect("Failed to read input");
-        let num: i32 = input.trim().parse().expect("Invalid number");
-        a[i] = num;
+use std::io::{self, Write};
+
+fn input(a: &mut [i32]) -> io::Result<()> {
+    println!("Enter {} numbers:", a.len());
+    for number in a {
+        let mut line = String::new();
+        io::stdin().read_line(&mut line)?;
+        *number = line
+            .trim()
+            .parse()
+            .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "Invalid number"))?;
     }
+    Ok(())
 }
 
-// Function to calculate the sum of all elements in the array
-fn process_sum(a: &[i32]) -> i32 {
-    let sum: i32 = a.iter().sum();
-    sum
+fn process_sum(a: &[i32]) -> i64 {
+    a.iter().map(|&number| i64::from(number)).sum()
 }
 
-// Function to display the final sum
-fn output_sum(total_sum: i32) {
-    println!("\nTotal Sum of numbers is: {}", total_sum);
+fn output_sum(total_sum: i64) {
+    println!("Total Sum of numbers is: {}", total_sum);
 }
 
-fn main() {
-    // Read the number of elements
-    let n: usize = read_line_usize().expect("Invalid input");
+fn read_line_usize() -> io::Result<usize> {
+    print!("Enter the number of values: ");
+    io::stdout().flush()?;
 
-    let mut array: [i32; n] = unsafe { std::mem::zeroed().to_mut() };
-    input(&mut array, n);
-
-    let total = process_sum(&array);
-    output_sum(total);
+    let mut line = String::new();
+    io::stdin().read_line(&mut line)?;
+    line.trim()
+        .parse()
+        .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "Invalid number"))
 }
 
-// Helper to read integer input from stdin
-fn read_line_usize() -> usize {
-    let mut input = String::new();
-    io::stdin().read_line(&mut input).expect("Failed to read input");
-    let n: usize = input.trim().parse().expect("Invalid number");
-    n
+fn main() -> io::Result<()> {
+    let n = read_line_usize()?;
+    let mut array = vec![0i32; n];
+    input(&mut array)?;
+
+    output_sum(process_sum(&array));
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sums_numbers() {
+        assert_eq!(process_sum(&[1, 2, 3]), 6);
+        assert_eq!(process_sum(&[-4, 4, 10]), 10);
+    }
+
+    #[test]
+    fn handles_empty_slice() {
+        assert_eq!(process_sum(&[]), 0);
+    }
+
+    #[test]
+    fn sum_uses_wide_type_for_i32_values() {
+        assert_eq!(
+            process_sum(&[i32::MAX, i32::MAX]),
+            i64::from(i32::MAX) * 2
+        );
+    }
 }

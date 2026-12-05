@@ -1,10 +1,10 @@
 [package]
 name = "add"
 version = "0.1.0"
-edition = "2021
+edition = "2021"
 
-[lib]
+[[bin]]
 name = "add"
-crate-type = ["cdylib"]  # Optional: for linking; for simple use, we’ll use direct compilation
+path = "add.rs"
 
 [dependencies]
