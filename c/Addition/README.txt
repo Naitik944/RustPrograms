@@ -1,0 +1,1 @@
+This is a program in C responsible to calculate sum of N provided numbers.
